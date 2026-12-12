@@ -1,0 +1,119 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Unboundedly Many New Divisor Prefix Sums"
+  description: >-
+    For each positive integer n, list its divisors greater than 1 in increasing
+    order and form all nonempty prefix sums. For every positive integer k there
+    is a single n at which at least k distinct sums occur for the first time.
+    This proves the unboundedness assertion in the first question of Erdős
+    problem 468.
+  authors: ["Wen Zhang"]
+  responsible_maintainers: ["Wen Zhang"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11A25", "11N36"]
+
+sources:
+  - title: "Erdős Problems, Problem 468"
+    type: "other"
+    contributors:
+      - name: "Thomas F. Bloom"
+        role: "editor of Erdős Problems"
+    id: "https://www.erdosproblems.com/468"
+    location: "First question, unboundedness of the number of new sums"
+    relationship: "formalizes"
+    note: >-
+      The problem page supplies the question. The affirmative unboundedness
+      result and proof come from the Goldbach development identified below.
+    author_endorsement: "not-contacted"
+  - title: "Goldbach Research Desk, L-erdos-p468"
+    type: "other"
+    id: "L-erdos-p468"
+    location: "https://www.goldbach.tech/problems/erdos/api/task?lemma=L-erdos-p468"
+    relationship: "formalizes"
+    note: >-
+      This is the precise statement used in both Lean modules. The full type,
+      including the quantifiers over natural numbers, is retained verbatim.
+
+related_formalizations:
+  - id: "https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/232c7273b0a737b0f353cc5e3df70687fed1cc41/lean/Conjectures/Erdos"
+    relationship: "adapts"
+    note: >-
+      The Apache-2.0 Goldbach proof of Conjectures.Erdos.P468 was merged
+      in PR 10211. This repository contains its complete six-file development
+      with Lean module headers and visibility changes. The entry file becomes
+      Solution.lean. The independent Challenge is new. No proof body changed.
+
+status:
+  scope: >-
+    Only the unboundedness assertion of the first question. There is no claim
+    about the rate of growth, the size of a least witness, or the first index
+    at which a prescribed sum occurs. The only placeholder is in Challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "Conjectures.Erdos.P468"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI GPT-6.3 Astra"]
+      framework: "Codex"
+      tool_setup: >-
+        Generated the mathematical proof and formalized it in Lean 4 with
+        Mathlib for Goldbach. The argument uses a congruence modulo 4, a
+        finite exponential moment and a uniform upper-bound sieve.
+    - method: "agent"
+      models: ["Anthropic Claude (Opus 5.5)", "Google Gemini Carbon"]
+      tool_setup: >-
+        Separate AI reviews of the mathematical exposition and the statement
+        correspondence. Their scope is recorded under review.
+    - method: "agent"
+      framework: "Codex"
+      tool_setup: >-
+        Prepared this standalone port from the public merge, separated the
+        Challenge, adapted module visibility and ran local checks.
+  notes: >-
+    Wen Zhang chose the problem, directed the work, coordinated the reviews
+    and arranged the Goldbach submission. No claim of human verification
+    of the mathematical argument is made.
+
+fidelity:
+  divergences: >-
+    No change to the frozen type or additional hypotheses. The informal
+    question uses positive integers. In Lean k = 0 is trivial, D(0) = {0}
+    and D(1) is empty. Zero cannot rule out a positive prefix. Applying
+    the Lean theorem to max(k, 2) gives a witness n at least 2.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["Claude (Opus 5.5)", "Gemini Carbon"]
+  notes: >-
+    Both AI systems reviewed the main argument and both appendices in an
+    earlier draft, checked the theorem against the supplied Lean statement
+    and separately rechecked the revised manuscript. Claude also compared
+    the extracted statement with the frozen Goldbach statement. Goldbach
+    mechanically accepted the original proof in run 1797077734596425,
+    attempt 1. Those reviews concern the underlying work and do not certify
+    this port. No human peer review or Palomar decision is claimed.
+
+alignment:
+  namespace: "Conjectures.Erdos"
+  statements:
+    - source: "Erdős problem 468, first question, Goldbach L-erdos-p468"
+      lean: "Conjectures.Erdos.P468"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        The cutoff divisor is included. The divisor 1 is excluded. The set
+        counts distinct sums absent at every smaller natural number.
